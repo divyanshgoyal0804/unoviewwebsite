@@ -22,6 +22,7 @@ export function organizationJsonLd(): Json {
     "@id": absoluteUrl("/#organization"),
     name: site.name,
     logo: absoluteUrl("/apple-icon.png"),
+    sameAs: [site.contact.linkedInUrl],
     telephone: `+91${site.contact.phone}`,
     address: {
       "@type": "PostalAddress",

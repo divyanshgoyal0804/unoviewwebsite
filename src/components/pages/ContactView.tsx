@@ -45,6 +45,9 @@ export function ContactView({ path, h1, lede, whatHappens, whatToHaveReady }: Pr
                   <a href={site.contact.whatsappUrl} target="_blank" rel="noopener noreferrer">
                     WhatsApp {site.contact.phoneDisplay}
                   </a>
+                  <a href={site.contact.linkedInUrl} target="_blank" rel="noopener noreferrer">
+                    {site.name} on LinkedIn
+                  </a>
                 </address>
               </section>
               <section aria-labelledby="happens-title" className={styles.block}>

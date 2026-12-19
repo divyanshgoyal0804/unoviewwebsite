@@ -41,6 +41,13 @@ export function Footer() {
                       </Link>
                     </li>
                   ))}
+                {c.group === "company" && (
+                  <li>
+                    <a className={styles.link} href={site.contact.linkedInUrl} target="_blank" rel="noopener noreferrer">
+                      LinkedIn
+                    </a>
+                  </li>
+                )}
               </ul>
             </section>
           ))}
