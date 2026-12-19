@@ -1,0 +1,40 @@
+.svg { display: block; width: 100%; height: auto; overflow: visible; }
+.wide { display: none; }
+.mid { display: none; }
+.narrow { display: block; max-width: 540px; margin-inline: auto; }
+@container (min-width: 610px) {
+  .mid { display: block; }
+  .narrow { display: none; }
+}
+@container (min-width: 860px) {
+  .wide { display: block; }
+  .mid { display: none; }
+}
+
+.zone { font-size: 26px; font-weight: 600; fill: var(--v-fg); font-stretch: 106%; letter-spacing: -0.01em; }
+.zoneM { font-size: 20px; font-weight: 600; fill: var(--v-fg); font-stretch: 106%; }
+.name { font-size: 23px; font-weight: 600; fill: var(--v-fg); letter-spacing: -0.01em; }
+.nameM { font-size: 17px; font-weight: 600; fill: var(--v-fg); }
+.sub { font-size: 21px; fill: var(--v-fg2); }
+.subM { font-size: 14px; fill: var(--v-fg2); }
+.item { font-size: 21px; fill: var(--v-fg); }
+.itemM { font-size: 14.5px; fill: var(--v-fg); }
+.label { font-size: 21px; fill: var(--v-fg); }
+.labelM { font-size: 14px; fill: var(--v-fg); }
+.note { font-size: 21px; fill: var(--v-fg2); }
+.noteM { font-size: 14px; fill: var(--v-fg2); }
+
+.box { fill: var(--v-panel); stroke: var(--v-rule); stroke-width: 1.25; }
+.boxStrong { fill: var(--v-panel); stroke: var(--v-fg); stroke-width: 1.5; }
+.rule { stroke: var(--v-rule); stroke-width: 1.5; }
+.hair { stroke: var(--v-rule-soft); stroke-width: 1; }
+.line { stroke: var(--v-fg); stroke-width: 2; }
+.video { stroke: #5488ff; stroke-width: 4; }
+.dashed { stroke: #5488ff; stroke-width: 3; stroke-dasharray: 10 8; }
+.zoneRule { stroke: var(--v-fg); stroke-width: 1.5; }
+.zoneMid { font-size: 21px; font-weight: 600; fill: var(--v-fg); font-stretch: 106%; }
+.nameMid { font-size: 19px; font-weight: 600; fill: var(--v-fg); }
+.subMid { font-size: 17px; fill: var(--v-fg2); }
+.itemMid { font-size: 17px; fill: var(--v-fg); }
+.labelMid { font-size: 17px; fill: var(--v-fg); }
+.noteMid { font-size: 17px; fill: var(--v-fg2); }

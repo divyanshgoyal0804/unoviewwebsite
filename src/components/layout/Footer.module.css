@@ -1,0 +1,59 @@
+.footer {
+  background: var(--night);
+  color: var(--white);
+  --fg: var(--white);
+  --fg-2: var(--mist);
+  --link: var(--signal);
+  --focus: var(--white);
+  border-top: 1px solid var(--line-dark);
+}
+.inner {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: clamp(56px, 7vw, 104px) var(--gutter) var(--space-6);
+  display: grid;
+  gap: var(--space-8);
+}
+.logo { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; }
+.tagline { margin-top: var(--space-4); color: var(--mist); max-width: 28ch; font-size: 1.0625rem; }
+.directory { display: grid; gap: var(--space-6) var(--space-5); grid-template-columns: 1fr 1fr; }
+.heading {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  color: var(--mist);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line-dark);
+  margin-bottom: var(--space-2);
+}
+.links { list-style: none; }
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--white);
+  text-decoration: none;
+  font-size: 1rem;
+}
+.link:hover { color: var(--signal); text-decoration: underline; text-underline-offset: 0.25em; }
+.base { display: grid; gap: var(--space-5); padding-top: var(--space-6); border-top: 1px solid var(--line-dark); }
+.note { color: var(--mist); font-size: var(--text-sm); max-width: 62ch; }
+.note a { color: var(--white); }
+.legal { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); }
+.copy { font-size: var(--text-sm); color: var(--mist); }
+.legalLinks { list-style: none; display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
+.legalLink { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-sm); color: var(--white); text-decoration: none; }
+.legalLink:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+@media (min-width: 720px) {
+  .directory { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 1024px) {
+  .inner { grid-template-columns: repeat(12, 1fr); column-gap: var(--space-6); }
+  .brand { grid-column: 1 / span 3; }
+  .directory { grid-column: 4 / span 9; }
+  .base { grid-column: 1 / -1; grid-template-columns: repeat(12, 1fr); column-gap: var(--space-6); align-items: start; }
+  .note { grid-column: 1 / span 5; }
+  .legal { grid-column: 7 / span 6; justify-content: space-between; }
+}

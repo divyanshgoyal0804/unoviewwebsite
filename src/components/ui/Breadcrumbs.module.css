@@ -1,0 +1,21 @@
+.nav { font-size: var(--text-sm); color: var(--fg-2); }
+.list { list-style: none; display: flex; flex-wrap: wrap; align-items: center; row-gap: 0; }
+.item { display: inline-flex; align-items: center; }
+.item + .item::before {
+  content: "";
+  width: 1px;
+  height: 0.9em;
+  margin-inline: 12px;
+  background: currentColor;
+  opacity: 0.5;
+  transform: rotate(20deg);
+}
+.link {
+  color: var(--fg-2);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.link:hover { color: var(--fg); text-decoration: underline; }
+.item [aria-current] { color: var(--fg); font-weight: 600; }

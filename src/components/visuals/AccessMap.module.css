@@ -1,0 +1,24 @@
+.grid { display: grid; gap: 40px; }
+.roles { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--v-fg); align-self: start; }
+.roles li { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--v-rule-soft); }
+.roleName { font-size: 22px; font-weight: 600; font-stretch: 106%; letter-spacing: -0.015em; line-height: 1.15; }
+.roleDoes { font-size: 15px; color: var(--v-fg2); max-width: 36ch; }
+
+.matrix { background: var(--v-panel); border: 1px solid var(--v-rule); padding: 18px 16px 16px; }
+.mHead { padding-bottom: 12px; }
+.mTitle { font-size: 16px; font-weight: 600; font-stretch: 104%; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 56px); align-items: center; padding: 10px 0; border-top: 1px solid var(--v-rule-soft); }
+.cols { border-top: 1.5px solid var(--v-fg); padding: 8px 0; font-size: 13px; color: var(--v-fg2); text-align: center; }
+.camCell { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.glyph { flex: none; color: var(--v-fg); }
+.cam { display: block; font-size: 16px; font-weight: 500; line-height: 1.2; }
+.site { display: block; font-size: 13px; color: var(--v-fg2); line-height: 1.25; }
+.box { justify-self: center; width: 24px; height: 24px; border: 1.5px solid var(--v-rule); display: grid; place-items: center; color: var(--v-on-accent); }
+.on { background: #5488ff; border-color: #5488ff; }
+.foot { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--v-rule-soft); font-size: 14px; color: var(--v-fg2); }
+
+@container (min-width: 760px) {
+  .grid { grid-template-columns: 5fr 6fr; gap: 64px; align-items: start; }
+  .row { grid-template-columns: minmax(0, 1fr) repeat(3, 76px); }
+  .matrix { padding: 22px 22px 18px; }
+}

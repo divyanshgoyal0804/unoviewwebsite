@@ -1,0 +1,70 @@
+.h2 { max-width: 16ch; }
+.questions { display: grid; gap: var(--space-6); }
+.questionList { list-style: none; border-top: 1px solid var(--ink); }
+.questionList li {
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--text-h3);
+  font-stretch: 104%;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  max-width: 30ch;
+  text-wrap: balance;
+}
+
+.dayHead { display: grid; gap: var(--space-4); margin-bottom: clamp(40px, 6vw, 88px); }
+.dayNote { color: var(--fg-2); max-width: 44ch; }
+.day { list-style: none; display: grid; gap: 0; position: relative; margin-left: 6px; border-left: 1px solid var(--rule); }
+.moment { display: grid; gap: var(--space-3); align-content: start; padding: 0 0 var(--space-8) var(--space-6); position: relative; }
+.moment:last-child { padding-bottom: 0; }
+.time { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2); }
+.tick { position: absolute; left: -6px; top: 10px; width: 11px; height: 11px; background: var(--signal); transform: rotate(45deg); }
+.timeText { font-size: var(--text-h3); font-weight: 600; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1.2; color: var(--signal); }
+.momentTitle { font-size: var(--text-h3); }
+.momentVisual { padding: 10px; margin-block: var(--space-2); max-width: 520px; }
+.situation { color: var(--fg-2); }
+.response { padding-top: var(--space-3); border-top: 1px solid var(--rule); }
+.respLabel { display: block; font-size: var(--text-sm); color: var(--fg-2); margin-bottom: 2px; }
+.caps { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-top: var(--space-2); }
+.caps a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+@media (min-width: 960px) {
+  .dayHead { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); align-items: end; }
+  .dayHead .h2 { grid-column: 1 / span 6; }
+  .dayNote { grid-column: 8 / span 5; }
+  /* three moments side by side, rows aligned across columns so a missing scene leaves a clean gap */
+  .day {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto auto auto auto auto;
+    border-left: 0; border-top: 1px solid var(--rule); margin-left: 0;
+    column-gap: var(--space-6); row-gap: 0;
+  }
+  .moment {
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    padding: var(--space-6) 0 0;
+  }
+  .moment:last-child { padding-bottom: 0; }
+  .moment > * { align-self: start; }
+  .time { grid-row: 1; margin: var(--space-3) 0 var(--space-3); }
+  .momentTitle { grid-row: 2; margin-bottom: var(--space-3); }
+  .situation { grid-row: 3; margin-bottom: var(--space-4); }
+  .response { grid-row: 4; margin-bottom: var(--space-4); }
+  .caps { grid-row: 5; margin-top: 0; margin-bottom: var(--space-5); align-self: start; }
+  .momentVisual { grid-row: 6; max-width: none; margin: 0; align-self: end; }
+  .tick { left: 0; top: -6px; }
+}
+
+.consider { display: grid; gap: var(--space-6); }
+.dl { margin: 0; border-top: 1px solid var(--ink); }
+.dlRow { display: grid; gap: var(--space-2); padding-block: var(--space-5); border-bottom: 1px solid var(--rule); }
+.dl dt { font-weight: 600; font-stretch: 106%; font-size: var(--text-lg); letter-spacing: -0.015em; line-height: 1.25; }
+.dl dd { margin: 0; color: var(--fg-2); max-width: 58ch; }
+@media (min-width: 960px) {
+  .questions, .consider { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); }
+  .questions > :first-child, .consider > :first-child { grid-column: 1 / span 4; }
+  .questionList, .dl { grid-column: 6 / span 7; }
+  .dlRow { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr); column-gap: var(--space-5); }
+}

@@ -1,0 +1,39 @@
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.seg { display: inline-flex; border: 1px solid var(--v-rule); }
+.seg span { min-width: 40px; padding: 6px 10px; text-align: center; font-size: 14px; font-weight: 600; color: var(--v-fg2); }
+.seg span + span { border-left: 1px solid var(--v-rule); }
+.seg .on { background: var(--v-fg); color: var(--v-bg); }
+.ctl { display: none; border: 1px solid var(--v-rule); padding: 6px 12px; font-size: 14px; color: var(--v-fg); }
+
+.wide { display: none; }
+.narrow { display: block; }
+
+.wall { display: grid; gap: 2px; background: #05080f; padding: 2px; aspect-ratio: 16 / 9; }
+.w3 { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+.w2 { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); aspect-ratio: 4 / 3; }
+.tile { position: relative; overflow: hidden; background: #0c1324; min-width: 0; min-height: 0; }
+.selected::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px #5488ff; pointer-events: none; }
+.name { position: absolute; left: 6px; bottom: 6px; background: rgb(8 13 25 / 0.86); color: #f5f7ff; font-size: 13px; line-height: 1; padding: 5px 8px; }
+.empty { display: grid; place-content: center; justify-items: center; gap: 8px; background: #0a1020; }
+.plus { position: relative; width: 18px; height: 18px; opacity: 0.5; }
+.plus::before, .plus::after { content: ""; position: absolute; background: #a9b4cc; }
+.plus::before { left: 8px; top: 0; width: 2px; height: 18px; }
+.plus::after { top: 8px; left: 0; height: 2px; width: 18px; }
+.emptyText { font-size: 13px; color: #a9b4cc; }
+.noSignal { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; background: #0a1020; }
+.nsTitle { font-size: 14px; font-weight: 600; color: #f5f7ff; }
+.retry { font-size: 13px; color: #f5f7ff; border: 1px solid rgb(245 247 255 / 0.5); padding: 3px 12px; }
+
+@container (min-width: 860px) {
+  .wide { display: block; }
+  .narrow { display: none; }
+  .ctl { display: inline-block; }
+  .seg span[data-m] { }
+  .seg .on { background: var(--v-fg); }
+  .bar { margin-bottom: 14px; }
+}
+/* Phones show the 4-up layout, so the segmented control highlights 4 */
+@container (max-width: 859px) {
+  .seg .on { background: transparent; color: var(--v-fg2); }
+  .seg span[data-m] { background: var(--v-fg); color: var(--v-bg); }
+}

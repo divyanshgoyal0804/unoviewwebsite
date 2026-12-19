@@ -1,0 +1,51 @@
+.frame {
+  --corner: 40px;
+  --pad: 0px;
+  margin: 0;
+  position: relative;
+}
+.sm { --corner: 22px; }
+.md { --corner: 40px; }
+.lg { --corner: clamp(36px, 5.2vw, 76px); }
+
+.field {
+  position: relative;
+  /* Corners sit on the outer edge of the content: they close around it. */
+}
+.corners {
+  position: absolute;
+  inset: calc(var(--corner) * -0.36);
+  pointer-events: none;
+  z-index: 3;
+}
+.corner {
+  position: absolute;
+  width: var(--corner);
+  height: var(--corner);
+  transform-origin: 50% 50%;
+}
+.tl { top: 0; left: 0; }
+.tr { top: 0; right: 0; }
+.br { bottom: 0; right: 0; }
+.bl { bottom: 0; left: 0; }
+
+.caption {
+  /* clear the corners, which hang 0.36 of their size below the field */
+  margin-top: calc(var(--corner) * 0.36 + var(--space-3));
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--fg-2);
+  max-width: 60ch;
+}
+
+@keyframes close-tl { from { translate: -22px -22px; } to { translate: 0 0; } }
+@keyframes close-tr { from { translate: 22px -22px; } to { translate: 0 0; } }
+@keyframes close-br { from { translate: 22px 22px; } to { translate: 0 0; } }
+@keyframes close-bl { from { translate: -22px 22px; } to { translate: 0 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .frame[data-close-in] .tl { animation: close-tl 900ms var(--ease) both; }
+  .frame[data-close-in] .tr { animation: close-tr 900ms var(--ease) both; }
+  .frame[data-close-in] .br { animation: close-br 900ms var(--ease) both; }
+  .frame[data-close-in] .bl { animation: close-bl 900ms var(--ease) both; }
+}

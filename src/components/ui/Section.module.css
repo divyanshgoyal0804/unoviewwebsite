@@ -1,0 +1,41 @@
+.section {
+  background: var(--bg);
+  color: var(--fg);
+  padding-block: var(--section-y);
+  position: relative;
+}
+.flush { padding-block: 0; }
+
+.light {
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --fg-2: var(--slate);
+  --rule: var(--line-light);
+  --link: var(--signal-deep);
+  --focus: var(--signal-deep);
+  --err: var(--danger);
+}
+.haze {
+  composes: light;
+  --bg: var(--haze);
+}
+.dark,
+.steel {
+  --bg: var(--night);
+  --fg: var(--white);
+  --fg-2: var(--mist);
+  --rule: var(--line-dark);
+  --link: var(--signal);
+  --focus: var(--white);
+  --err: var(--danger-dark);
+}
+.steel { --bg: var(--steel); }
+.signal {
+  --bg: var(--signal);
+  --fg: var(--night);
+  --fg-2: var(--night);
+  --rule: rgb(8 13 25 / 0.32);
+  --link: var(--night);
+  --focus: var(--night);
+  --err: #7a1610;
+}

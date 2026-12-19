@@ -1,0 +1,200 @@
+/* UNOview design tokens and base. Names are fixed by docs/internal/direction.md. */
+:root {
+  --night: #080d19;
+  --steel: #111a2c;
+  --white: #f5f7ff;
+  --mist: #a9b4cc;
+  --paper: #ffffff;
+  --haze: #e9edf6;
+  --ink: #080d19;
+  --slate: #46516a;
+  --signal: #5488ff;
+  --signal-deep: #1f4fd8;
+  --line-dark: rgb(245 247 255 / 0.16);
+  --line-light: rgb(8 13 25 / 0.14);
+  --danger: #b3261e;
+  --danger-dark: #ff9a8f;
+
+  /* Surface-aware roles, overridden by Section and Header */
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --fg-2: var(--slate);
+  --rule: var(--line-light);
+  --link: var(--signal-deep);
+  --focus: var(--signal-deep);
+  --err: var(--danger);
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 144px;
+  --section-y: clamp(72px, 9vw, 144px);
+  --gutter: clamp(20px, 4.5vw, 72px);
+  --max: 1440px;
+  --header-h: 72px;
+
+  /* Type scale */
+  --text-sm: 0.875rem; /* captions, 14px */
+  --text-base: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem); /* 17 to 18px */
+  --text-lg: clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem);
+  --text-h3: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  --text-h2: clamp(1.875rem, 1.25rem + 2.6vw, 3.25rem);
+  --text-h1: clamp(2.375rem, 1.4rem + 4vw, 4.5rem);
+  --text-display: clamp(2.125rem, 0.9rem + 3.5vw, 4.25rem);
+  --text-statement: clamp(2rem, 1rem + 3.9vw, 4.25rem);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  background: var(--night);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), "Helvetica Neue", Arial, system-ui, sans-serif;
+  font-size: var(--text-base);
+  font-weight: 400;
+  font-stretch: 100%;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  min-width: 320px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 600;
+  text-wrap: balance;
+  color: inherit;
+}
+h1 {
+  font-size: var(--text-h1);
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+h2 {
+  font-size: var(--text-h2);
+  font-stretch: 106%;
+  letter-spacing: -0.028em;
+  line-height: 1.06;
+}
+h3 {
+  font-size: var(--text-h3);
+  font-stretch: 106%;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+h4 {
+  font-size: var(--text-base);
+  font-stretch: 104%;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+p {
+  margin: 0;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--night);
+}
+
+.skip-link {
+  position: fixed;
+  left: var(--space-4);
+  top: var(--space-4);
+  z-index: 200;
+  padding: 14px 20px;
+  background: var(--white);
+  color: var(--night);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+  outline: 3px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+main:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

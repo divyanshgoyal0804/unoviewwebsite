@@ -1,0 +1,37 @@
+.section { padding-block: clamp(32px, 4vw, 56px) clamp(64px, 8vw, 128px); }
+.crumbs { margin-bottom: clamp(24px, 4vw, 48px); margin-top: -8px; }
+.grid { display: grid; gap: var(--space-7); grid-template-areas: "head" "form" "aside"; }
+.head { grid-area: head; }
+.form { grid-area: form; background: var(--haze); border-top: 2px solid var(--ink); padding: clamp(20px, 3vw, 40px); }
+.aside { grid-area: aside; display: grid; gap: var(--space-7); align-content: start; }
+.h1 { font-size: var(--text-h1); max-width: 14ch; }
+.lede { margin-top: var(--space-5); font-size: var(--text-lg); line-height: 1.5; color: var(--fg-2); max-width: 44ch; }
+.h2 { font-size: var(--text-h3); margin-bottom: var(--space-4); }
+.details { display: grid; gap: var(--space-3); font-style: normal; }
+.details a { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; }
+.steps { list-style: none; border-top: 1px solid var(--ink); }
+.step { display: grid; grid-template-columns: 2.5ch 1fr; column-gap: var(--space-3); padding-block: var(--space-4); border-bottom: 1px solid var(--rule); }
+.no { font-weight: 600; font-stretch: 112%; color: var(--link); font-variant-numeric: tabular-nums; }
+.stepTitle { font-size: var(--text-base); font-stretch: 104%; margin-bottom: 2px; }
+.step p { color: var(--fg-2); max-width: 46ch; }
+.ready { list-style: none; border-top: 1px solid var(--rule); }
+.ready li { padding-block: var(--space-3); border-bottom: 1px solid var(--rule); max-width: 46ch; }
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-6);
+    row-gap: var(--space-6);
+    grid-template-areas: none;
+    align-items: start;
+  }
+  .head { grid-area: auto; grid-column: 1 / span 7; grid-row: 1; }
+  .form { grid-area: auto; grid-column: 1 / span 7; grid-row: 2; }
+  .aside {
+    grid-area: auto;
+    grid-column: 9 / span 4;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+    padding-top: var(--space-4);
+  }
+}

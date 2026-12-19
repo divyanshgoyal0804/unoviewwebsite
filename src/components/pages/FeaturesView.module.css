@@ -1,0 +1,49 @@
+.hero { padding-block: clamp(32px, 4vw, 56px) clamp(56px, 8vw, 112px); }
+.crumbs { margin-bottom: clamp(24px, 4vw, 56px); margin-top: -8px; }
+.heroGrid { display: grid; gap: var(--space-7); }
+.h1 { font-size: var(--text-h1); max-width: 14ch; }
+.lede { margin-top: var(--space-5); font-size: var(--text-lg); line-height: 1.5; color: var(--fg-2); max-width: 48ch; }
+.overview { display: none; }
+.overviewPanel { background: var(--steel); padding: var(--space-6); }
+.overviewTitle { font-weight: 600; font-stretch: 106%; font-size: var(--text-lg); letter-spacing: -0.015em; margin-bottom: var(--space-4); }
+.overviewList { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-6); border-top: 1px solid var(--rule); }
+.overviewLink { display: flex; justify-content: space-between; gap: var(--space-3); align-items: baseline; min-height: 44px; padding-block: 10px; border-bottom: 1px solid var(--rule); color: var(--fg); text-decoration: none; }
+.overviewLink:hover { color: var(--link); }
+.overviewCount { color: var(--fg-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+@media (min-width: 960px) {
+  .heroGrid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); align-items: end; }
+  .heroGrid > :first-child { grid-column: 1 / span 6; }
+  .overview { display: block; grid-column: 7 / span 6; padding: 12px 0 12px 12px; }
+}
+.catalogue { padding-top: clamp(40px, 5vw, 72px); }
+.layout { display: grid; gap: var(--space-7); align-items: start; }
+.toc { border-top: 1px solid var(--ink); }
+.tocTitle { font-weight: 600; font-size: var(--text-sm); color: var(--fg-2); padding-top: var(--space-3); margin-bottom: var(--space-1); }
+.tocList { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); column-gap: var(--space-5); }
+.tocLink {
+  display: flex; justify-content: space-between; gap: var(--space-3); align-items: baseline;
+  min-height: 44px; padding-block: 10px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--fg); text-decoration: none; font-weight: 500;
+}
+.tocLink:hover { color: var(--link); }
+.count { color: var(--fg-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+
+.groups { display: grid; gap: clamp(64px, 8vw, 120px); min-width: 0; }
+.group { }
+.head { display: grid; gap: var(--space-6); margin-bottom: var(--space-6); }
+.title { font-size: var(--text-h2); max-width: 18ch; }
+.intro { margin-top: var(--space-4); font-size: var(--text-lg); line-height: 1.5; color: var(--fg-2); max-width: 46ch; }
+.more { margin-top: var(--space-4); }
+.major { background: var(--haze); padding: clamp(20px, 3vw, 40px); }
+.headVisual { padding: 10px; }
+
+@media (min-width: 1100px) {
+  .layout { grid-template-columns: 240px minmax(0, 1fr); column-gap: clamp(32px, 4vw, 72px); }
+  .toc { position: sticky; top: calc(var(--header-h) + 24px); max-height: calc(100vh - var(--header-h) - 48px); overflow-y: auto; }
+  .tocList { display: block; }
+  .major { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--space-6); align-items: center; }
+}
+@media (max-width: 1099px) {
+  .tocList { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+}

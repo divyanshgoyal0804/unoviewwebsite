@@ -1,0 +1,10 @@
+.band { padding-block: clamp(64px, 8vw, 128px); }
+.grid { display: grid; gap: var(--space-6); }
+.title { font-size: var(--text-statement); font-stretch: 110%; letter-spacing: -0.03em; line-height: 1.02; max-width: 16ch; }
+.body { font-size: var(--text-lg); line-height: 1.5; max-width: 44ch; }
+.actions { margin-top: var(--space-5); display: flex; flex-wrap: wrap; gap: var(--space-3); }
+@media (min-width: 960px) {
+  .grid { grid-template-columns: repeat(12, 1fr); column-gap: var(--space-6); align-items: end; }
+  .title { grid-column: 1 / span 7; }
+  .side { grid-column: 9 / span 4; }
+}

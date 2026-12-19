@@ -1,0 +1,31 @@
+.grid { display: grid; gap: 36px; }
+.h { font-size: 17px; font-weight: 600; font-stretch: 104%; margin-bottom: 12px; }
+.states { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--v-fg); }
+.states li { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--v-rule-soft); }
+.word { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: var(--v-fg); }
+.means { font-size: 15px; color: var(--v-fg2); padding-left: 24px; }
+.checked { margin: 14px 0 0; font-size: 15px; color: var(--v-fg2); }
+
+.dot { width: 14px; height: 14px; border-radius: 50%; display: block; flex: none; box-sizing: border-box; }
+.online { background: #2fa36b; }
+.offline { background: var(--v-danger); }
+.rejected { background: #e0a030; border-radius: 0; transform: rotate(45deg) scale(0.8); }
+.error { background: transparent; border: 3px solid var(--v-danger); }
+.unchecked { background: transparent; border: 2px dashed var(--v-fg2); }
+
+.panel { background: var(--v-panel); border: 1px solid var(--v-rule); padding: 20px; align-self: start; }
+.panelHead { display: grid; gap: 2px; padding-bottom: 16px; border-bottom: 1px solid var(--v-rule-soft); }
+.panelTitle { font-size: 20px; font-weight: 600; font-stretch: 106%; }
+.panelSub { font-size: 15px; color: var(--v-fg2); }
+.listTitle { margin: 16px 0 4px; font-size: 14px; font-weight: 600; color: var(--v-fg2); }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: grid; gap: 4px; padding: 12px 0; border-top: 1px solid var(--v-rule-soft); }
+.itemName { font-size: 16px; color: var(--v-fg); }
+.note { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--v-rule-soft); font-size: 14px; color: var(--v-fg2); }
+
+@container (min-width: 640px) {
+  .grid { grid-template-columns: 1fr 1fr; gap: 56px; }
+  .list li { grid-template-columns: 1fr auto; align-items: center; }
+  .states li { grid-template-columns: 11.5em 1fr; gap: 16px; align-items: baseline; }
+  .means { padding-left: 0; }
+}

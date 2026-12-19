@@ -1,0 +1,42 @@
+.root {
+  --v-accent: #5488ff;
+  container-type: inline-size;
+  width: 100%;
+  font-family: var(--font-sans), "Helvetica Neue", Arial, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--v-fg);
+  text-align: left;
+}
+.root[data-surface="dark"] {
+  --v-fg: #f5f7ff;
+  --v-fg2: #a9b4cc;
+  --v-rule: rgb(245 247 255 / 0.3);
+  --v-rule-soft: rgb(245 247 255 / 0.14);
+  --v-panel: #111a2c;
+  --v-panel-2: #1a2540;
+  --v-accent-text: #7ea3ff;
+  --v-on-accent: #080d19;
+  --v-danger: #ff9a8f;
+  --v-bg: #080d19;
+}
+.root[data-surface="light"] {
+  --v-fg: #080d19;
+  --v-fg2: #46516a;
+  --v-rule: rgb(8 13 25 / 0.34);
+  --v-rule-soft: rgb(8 13 25 / 0.14);
+  --v-panel: #ffffff;
+  --v-panel-2: #e9edf6;
+  --v-accent-text: #1f4fd8;
+  --v-on-accent: #080d19;
+  --v-danger: #b3261e;
+  --v-bg: #f5f7ff;
+}
+.inner {
+  width: 100%;
+}
+.corners {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}

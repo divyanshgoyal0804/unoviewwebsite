@@ -1,0 +1,21 @@
+.hero { padding-block: clamp(32px, 4vw, 56px) clamp(56px, 8vw, 112px); }
+.crumbs { margin-bottom: clamp(24px, 4vw, 56px); margin-top: -8px; }
+.grid, .plain { display: grid; gap: var(--space-7); }
+.title { font-size: var(--text-h1); max-width: 16ch; }
+.plain .title { max-width: 20ch; }
+.lede { margin-top: var(--space-5); font-size: var(--text-lg); line-height: 1.5; color: var(--fg-2); max-width: 52ch; }
+.visual { padding: 12px; }
+.stack .visual { padding: 14px; }
+@media (min-width: 960px) {
+  .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); }
+  .copy { grid-column: 1 / span 6; }
+  .visual { grid-column: 7 / span 6; padding: 12px 0 12px 12px; }
+  .bottom { align-items: end; }
+  .stack { grid-template-columns: 1fr; row-gap: var(--space-8); }
+  .stack .copy { max-width: 60%; grid-column: 1; }
+  .stack .visual { grid-column: 1; padding: 16px; }
+  .plain .copy { max-width: 900px; }
+}
+
+.diagramFigure { margin: var(--space-5) 0 0; }
+.diagramCaption { margin-top: var(--space-5); font-size: 0.875rem; color: var(--mist); max-width: 60ch; }

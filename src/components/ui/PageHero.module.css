@@ -1,0 +1,14 @@
+.hero { padding-block: clamp(32px, 4vw, 56px) clamp(56px, 8vw, 112px); }
+.crumbs { margin-bottom: clamp(24px, 4vw, 56px); margin-top: -8px; }
+.plain, .withVisual { display: grid; gap: var(--space-7); }
+.title { font-size: var(--text-h1); max-width: 16ch; }
+.plain .title { max-width: 20ch; }
+.lede { margin-top: var(--space-5); font-size: var(--text-lg); line-height: 1.5; color: var(--fg-2); max-width: 56ch; }
+.actions { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.visual { padding: 12px; }
+@media (min-width: 960px) {
+  .withVisual { grid-template-columns: repeat(12, 1fr); column-gap: var(--space-6); align-items: end; }
+  .withVisual .copy { grid-column: 1 / span 6; }
+  .withVisual .visual { grid-column: 7 / span 6; padding: 12px 0 12px 12px; }
+  .plain .copy { max-width: 900px; }
+}
