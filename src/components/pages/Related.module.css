@@ -1,4 +1,4 @@
-.section { padding-block: clamp(56px, 7vw, 104px); }
+.section { padding-block: var(--section-sm); }
 .grid { display: grid; gap: var(--space-6); }
 .title { font-size: var(--text-h3); max-width: 14ch; }
 .list { list-style: none; border-top: 1px solid var(--ink); }

@@ -1,4 +1,4 @@
-.groups { display: grid; gap: var(--space-8); }
+.groups { display: grid; gap: calc(var(--space-8) * var(--section-scale)); }
 .group { display: grid; gap: var(--space-4); }
 .title { font-size: var(--text-h3); }
 .list { list-style: none; border-top: 1px solid var(--ink); }

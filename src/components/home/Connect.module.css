@@ -1,8 +1,8 @@
 .head { display: grid; gap: var(--space-5); }
 .title { max-width: 18ch; }
 .copy { display: grid; gap: var(--space-4); justify-items: start; color: var(--fg-2); font-size: var(--text-lg); line-height: 1.5; }
-.drawing { margin-top: clamp(40px, 6vw, 88px); padding: 12px; }
-.points { margin: clamp(40px, 6vw, 80px) 0 0; display: grid; gap: 0; }
+.drawing { margin-top: var(--section-intro-gap); padding: 12px; }
+.points { margin: calc(clamp(40px, 6vw, 80px) * var(--section-scale)) 0 0; display: grid; gap: 0; }
 .point { border-top: 1px solid var(--rule); padding: var(--space-5) 0 var(--space-6); display: grid; gap: var(--space-2); }
 .point dt { font-size: var(--text-h3); font-weight: 600; font-stretch: 106%; letter-spacing: -0.02em; line-height: 1.15; }
 .point dd { margin: 0; color: var(--fg-2); max-width: 36ch; }

@@ -35,7 +35,14 @@
   --space-8: 64px;
   --space-9: 96px;
   --space-10: 144px;
-  --section-y: clamp(72px, 9vw, 144px);
+  /* Scale vertical gaps between sections independently of their contents. */
+  --section-scale: 0.2;
+  --section-y: calc(clamp(72px, 9vw, 144px) * var(--section-scale));
+  --section-md: calc(clamp(64px, 8vw, 128px) * var(--section-scale));
+  --section-sm: calc(clamp(56px, 7vw, 104px) * var(--section-scale));
+  --hero-bottom: calc(clamp(56px, 8vw, 112px) * var(--section-scale));
+  --catalogue-top: calc(clamp(40px, 5vw, 72px) * var(--section-scale));
+  --section-intro-gap: calc(clamp(40px, 6vw, 88px) * var(--section-scale));
   --gutter: clamp(20px, 4.5vw, 72px);
   --max: 1440px;
   --header-h: 72px;

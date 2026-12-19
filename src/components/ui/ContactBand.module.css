@@ -1,4 +1,4 @@
-.band { padding-block: clamp(64px, 8vw, 128px); }
+.band { padding-block: var(--section-md); }
 .grid { display: grid; gap: var(--space-6); }
 .title { font-size: var(--text-statement); font-stretch: 110%; letter-spacing: -0.03em; line-height: 1.02; max-width: 16ch; }
 .body { font-size: var(--text-lg); line-height: 1.5; max-width: 44ch; }

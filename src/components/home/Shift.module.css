@@ -1,7 +1,7 @@
-.head { display: grid; gap: var(--space-4); margin-bottom: clamp(56px, 8vw, 120px); }
+.head { display: grid; gap: var(--space-4); margin-bottom: calc(clamp(56px, 8vw, 120px) * var(--section-scale)); }
 .title { max-width: 18ch; }
 .intro { font-size: var(--text-lg); color: var(--fg-2); max-width: 40ch; }
-.spreads { display: grid; gap: clamp(64px, 9vw, 144px); }
+.spreads { display: grid; gap: calc(clamp(64px, 9vw, 144px) * var(--section-scale)); }
 .spread { display: grid; gap: var(--space-6); }
 .visual { padding: 12px; min-width: 0; }
 .text { display: grid; gap: var(--space-3); align-content: end; justify-items: start; }

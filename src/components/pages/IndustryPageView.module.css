@@ -13,7 +13,7 @@
   text-wrap: balance;
 }
 
-.dayHead { display: grid; gap: var(--space-4); margin-bottom: clamp(40px, 6vw, 88px); }
+.dayHead { display: grid; gap: var(--space-4); margin-bottom: var(--section-intro-gap); }
 .dayNote { color: var(--fg-2); max-width: 44ch; }
 .day { list-style: none; display: grid; gap: 0; position: relative; margin-left: 6px; border-left: 1px solid var(--rule); }
 .moment { display: grid; gap: var(--space-3); align-content: start; padding: 0 0 var(--space-8) var(--space-6); position: relative; }

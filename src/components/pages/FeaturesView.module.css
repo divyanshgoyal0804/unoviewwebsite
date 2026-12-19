@@ -1,4 +1,4 @@
-.hero { padding-block: clamp(32px, 4vw, 56px) clamp(56px, 8vw, 112px); }
+.hero { padding-block: clamp(32px, 4vw, 56px) var(--hero-bottom); }
 .crumbs { margin-bottom: clamp(24px, 4vw, 56px); margin-top: -8px; }
 .heroGrid { display: grid; gap: var(--space-7); }
 .h1 { font-size: var(--text-h1); max-width: 14ch; }
@@ -15,7 +15,7 @@
   .heroGrid > :first-child { grid-column: 1 / span 6; }
   .overview { display: block; grid-column: 7 / span 6; padding: 12px 0 12px 12px; }
 }
-.catalogue { padding-top: clamp(40px, 5vw, 72px); }
+.catalogue { padding-top: var(--catalogue-top); }
 .layout { display: grid; gap: var(--space-7); align-items: start; }
 .toc { border-top: 1px solid var(--ink); }
 .tocTitle { font-weight: 600; font-size: var(--text-sm); color: var(--fg-2); padding-top: var(--space-3); margin-bottom: var(--space-1); }
@@ -29,7 +29,7 @@
 .tocLink:hover { color: var(--link); }
 .count { color: var(--fg-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 
-.groups { display: grid; gap: clamp(64px, 8vw, 120px); min-width: 0; }
+.groups { display: grid; gap: calc(clamp(64px, 8vw, 120px) * var(--section-scale)); min-width: 0; }
 .group { }
 .head { display: grid; gap: var(--space-6); margin-bottom: var(--space-6); }
 .title { font-size: var(--text-h2); max-width: 18ch; }

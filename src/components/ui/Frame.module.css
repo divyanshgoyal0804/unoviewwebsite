@@ -15,6 +15,7 @@
 .corners {
   position: absolute;
   inset: calc(var(--corner) * -0.36);
+  bottom: var(--frame-bottom, calc(var(--corner) * -0.36));
   pointer-events: none;
   z-index: 3;
 }

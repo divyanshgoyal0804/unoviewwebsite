@@ -10,9 +10,9 @@
 .inner {
   max-width: var(--max);
   margin-inline: auto;
-  padding: clamp(56px, 7vw, 104px) var(--gutter) var(--space-6);
+  padding: var(--section-sm) var(--gutter) var(--space-6);
   display: grid;
-  gap: var(--space-8);
+  row-gap: calc(var(--space-8) * var(--section-scale));
 }
 .logo { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; }
 .tagline { margin-top: var(--space-4); color: var(--mist); max-width: 28ch; font-size: 1.0625rem; }

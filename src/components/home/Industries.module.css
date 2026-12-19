@@ -1,4 +1,4 @@
-.head { display: grid; gap: var(--space-4); margin-bottom: clamp(40px, 6vw, 88px); }
+.head { display: grid; gap: var(--space-4); margin-bottom: var(--section-intro-gap); }
 .title { max-width: 18ch; }
 .intro { font-size: var(--text-lg); color: var(--fg-2); max-width: 36ch; }
 .list { list-style: none; border-top: 1px solid var(--ink); }

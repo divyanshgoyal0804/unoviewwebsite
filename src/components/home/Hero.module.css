@@ -1,4 +1,10 @@
-.hero { padding-top: clamp(28px, 4.5vw, 64px); padding-bottom: clamp(40px, 6vw, 96px); overflow-x: clip; }
+.hero {
+  --hero-bottom: calc(clamp(40px, 6vw, 96px) * var(--section-scale));
+  --frame-bottom: calc(var(--hero-bottom) / -2);
+  padding-top: clamp(28px, 4.5vw, 64px);
+  padding-bottom: var(--hero-bottom);
+  overflow-x: clip;
+}
 .copy { display: grid; gap: var(--space-4); }
 .title {
   font-size: var(--text-display);

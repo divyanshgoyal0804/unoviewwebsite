@@ -59,6 +59,8 @@ export function Footer() {
             <br />
             {site.contact.address}
             <br />
+            <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+            <br />
             <a href={`tel:+91${site.contact.phone}`}>{site.contact.phoneDisplay}</a>
             {" · "}
             <a href={site.contact.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>

@@ -5,6 +5,7 @@ export const site = {
   name: "UNOview",
   origin: "https://unoview.in",
   contact: {
+    email: "contact@unoview.in",
     phone: "8006369163",
     phoneDisplay: "+91 80063 69163",
     whatsappUrl: "https://wa.me/918006369163",

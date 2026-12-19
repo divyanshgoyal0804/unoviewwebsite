@@ -41,6 +41,7 @@ export function ContactView({ path, h1, lede, whatHappens, whatToHaveReady }: Pr
                 <h2 id="details-title" className={styles.h2}>Contact details</h2>
                 <address className={styles.details}>
                   <span>{site.contact.address}</span>
+                  <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
                   <a href={`tel:+91${site.contact.phone}`}>Call {site.contact.phoneDisplay}</a>
                   <a href={site.contact.whatsappUrl} target="_blank" rel="noopener noreferrer">
                     WhatsApp {site.contact.phoneDisplay}

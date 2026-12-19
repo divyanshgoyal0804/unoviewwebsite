@@ -42,7 +42,7 @@
 }
 
 /* steps: a real sequence */
-.stepsHead { margin-bottom: clamp(32px, 5vw, 72px); }
+.stepsHead { margin-bottom: calc(clamp(32px, 5vw, 72px) * var(--section-scale)); }
 .steps { list-style: none; border-top: 1px solid var(--ink); counter-reset: none; }
 .step {
   display: grid;
@@ -73,7 +73,7 @@
 }
 
 /* visual: wide */
-.visualHead { display: grid; gap: var(--space-2); margin-bottom: clamp(28px, 4vw, 56px); }
+.visualHead { display: grid; gap: var(--space-2); margin-bottom: calc(clamp(28px, 4vw, 56px) * var(--section-scale)); }
 .visualHead .intro { margin-top: var(--space-3); }
 .visualWide { padding: 14px; }
 @media (min-width: 960px) {
@@ -84,7 +84,7 @@
 }
 
 /* scenario: its own scene, flagged as an example */
-.scenarioSection { padding-block: clamp(64px, 8vw, 128px); }
+.scenarioSection { padding-block: var(--section-md); }
 .scenarioScene { padding: 14px; }
 .exampleTag {
   display: inline-block;
@@ -106,7 +106,7 @@
 }
 
 /* limits: quiet */
-.limitsSection { padding-block: clamp(48px, 6vw, 96px); }
+.limitsSection { padding-block: calc(clamp(48px, 6vw, 96px) * var(--section-scale)); }
 .limits { display: grid; gap: var(--space-5); }
 .limitList { list-style: none; display: grid; border-top: 1px solid var(--rule); }
 .limitList li { padding-block: var(--space-3); border-bottom: 1px solid var(--rule); color: var(--fg-2); font-size: 1rem; max-width: 60ch; position: relative; padding-left: var(--space-5); }

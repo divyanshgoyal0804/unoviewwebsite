@@ -1,9 +1,9 @@
-.section { padding-block: clamp(32px, 4vw, 56px) clamp(64px, 8vw, 128px); }
+.section { padding-block: clamp(32px, 4vw, 56px) var(--section-md); }
 .crumbs { margin-bottom: clamp(24px, 4vw, 48px); margin-top: -8px; }
 .grid { display: grid; gap: var(--space-7); grid-template-areas: "head" "form" "aside"; }
 .head { grid-area: head; }
 .form { grid-area: form; background: var(--haze); border-top: 2px solid var(--ink); padding: clamp(20px, 3vw, 40px); }
-.aside { grid-area: aside; display: grid; gap: var(--space-7); align-content: start; }
+.aside { grid-area: aside; display: grid; gap: calc(var(--space-7) * var(--section-scale)); align-content: start; }
 .h1 { font-size: var(--text-h1); max-width: 14ch; }
 .lede { margin-top: var(--space-5); font-size: var(--text-lg); line-height: 1.5; color: var(--fg-2); max-width: 44ch; }
 .h2 { font-size: var(--text-h3); margin-bottom: var(--space-4); }

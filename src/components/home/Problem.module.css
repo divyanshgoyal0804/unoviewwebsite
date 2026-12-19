@@ -1,4 +1,4 @@
-.problem { padding-block: clamp(80px, 11vw, 176px); }
+.problem { padding-block: calc(clamp(80px, 11vw, 176px) * var(--section-scale)); }
 .statement {
   font-size: var(--text-statement);
   font-stretch: 110%;
@@ -6,7 +6,7 @@
   line-height: 1.02;
   max-width: 17ch;
 }
-.body { margin-top: clamp(40px, 6vw, 96px); display: grid; gap: var(--space-5); border-top: 1px solid var(--rule); padding-top: var(--space-6); }
+.body { margin-top: calc(clamp(40px, 6vw, 96px) * var(--section-scale)); display: grid; gap: var(--space-5); border-top: 1px solid var(--rule); padding-top: calc(var(--space-6) * var(--section-scale)); }
 .lead { font-size: var(--text-lg); line-height: 1.45; font-weight: 500; color: var(--ink); }
 .rest { display: grid; gap: var(--space-4); color: var(--fg-2); }
 @media (min-width: 960px) {
