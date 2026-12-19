@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
+    "test:seo": "node tests/seo/crawl.mjs",
     "test:e2e": "node tests/contact/e2e/run.mjs"
   },
   "dependencies": {

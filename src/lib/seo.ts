@@ -14,6 +14,17 @@ export function absoluteUrl(path: string): string {
   return new URL(path, site.origin).href;
 }
 
+/** Search Console's HTML-tag method uses the public content value on the homepage. */
+export function googleVerification(): Metadata["verification"] {
+  if (!indexingAllowed()) return undefined;
+  const token = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+  if (!token) return undefined; // Domain properties use DNS verification.
+  if (/[\s<>"']/.test(token) || token.startsWith("google-site-verification=")) {
+    throw new Error("Set GOOGLE_SITE_VERIFICATION to the HTML tag's content value only. For DNS verification leave it unset.");
+  }
+  return { google: token };
+}
+
 function robotsFor(): Metadata["robots"] {
   return indexingAllowed()
     ? { index: true, follow: true, "max-image-preview": "large" }

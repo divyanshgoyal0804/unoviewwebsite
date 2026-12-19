@@ -6,10 +6,13 @@ import { Connect } from "@/components/home/Connect";
 import { Industries } from "@/components/home/Industries";
 import { home } from "@/content/home";
 import { site } from "@/content/site";
-import { pageMetadata } from "@/lib/seo";
+import { googleVerification, pageMetadata } from "@/lib/seo";
 import { SiteJsonLd } from "@/components/pages/JsonLd";
 
-export const metadata = pageMetadata({ ...site.defaultMeta, path: "/" });
+export const metadata = {
+  ...pageMetadata({ ...site.defaultMeta, path: "/" }),
+  verification: googleVerification(),
+};
 
 export default function HomePage() {
   return (

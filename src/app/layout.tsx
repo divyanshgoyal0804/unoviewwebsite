@@ -3,12 +3,10 @@ import { archivo } from "@/lib/fonts";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { site } from "@/content/site";
-import { indexingAllowed } from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.origin),
-  verification: indexingAllowed() ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   title: {
     default: `${site.defaultMeta.title} | ${site.name}`,
     template: "%s | UNOview",

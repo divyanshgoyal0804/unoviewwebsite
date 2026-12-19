@@ -15,7 +15,7 @@ The visitor sees "Your enquiry was sent to our team" only after the SMTP server 
 | `SMTP_HOST`, `SMTP_PORT` | yes | Your provider's SMTP endpoint. |
 | `SMTP_SECURE` | no | `true` for implicit TLS (port 465). `false` (default) uses STARTTLS, which is required for any non-loopback host. |
 | `SMTP_USER`, `SMTP_PASS` | for remote hosts | Set both or neither. Required for any non-loopback host. |
-| `SITE_URL` | in production | Canonical origin, e.g. `https://www.example.com`. Posts from other origins are refused. |
+| `SITE_URL` | in production | Set `https://unoview.in` for the build and the running server. Posts from other origins are refused. |
 | `TRUST_PROXY` | no | Number of trusted reverse proxies (0 to 5). See Rate limiting. |
 | `CONTACT_ALLOW_TEST_SMTP` | no | `true` lets a production build use a loopback or test-capture SMTP host. For local production-build testing only. Never set it on a real deployment. |
 
@@ -32,7 +32,7 @@ If a required variable is missing or invalid, the endpoint answers 503, the form
 1. **Choose a provider** with SMTP. Resend works: host `smtp.resend.com`, port `465`, `SMTP_SECURE=true`, user `resend`, password = your API key. Any other provider's SMTP settings work the same way.
 2. **Verify the sender.** Add and verify your domain with the provider (SPF and DKIM records they give you), then set `CONTACT_FROM` to an address on that domain. Unverified senders are usually rejected or land in spam.
 3. **Set the recipient** in `CONTACT_TO` to the mailbox that will handle enquiries.
-4. **Set `SITE_URL`** to the public https origin.
+4. **Check `SITE_URL`** at build time and runtime. Use `https://unoview.in` and follow the [search launch checklist](seo.md).
 5. Put the variables in your host's secret store, not in the repository. Deploy, send one real test enquiry from the live site and confirm it arrives. Check spam on first send.
 6. Set `TRUST_PROXY` (below) and confirm the privacy page the form links to (`/privacy`) is published.
 

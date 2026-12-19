@@ -206,6 +206,18 @@ const groups: FaqGroup[] = [
     title: "Working with us",
     items: [
       {
+        id: "choosing-vms",
+        q: "How do I choose security surveillance software for multiple branches?",
+        a: [
+          "Take a typical incident, such as a missing delivery, and ask a manager at head office to find the recording without calling the branch. Then check whether a local viewer can see only the cameras assigned to them.",
+          "Repeat both tasks at a site with older equipment or a slower connection. Check live viewing, recorder playback and alerts separately before deciding which sites to connect.",
+        ],
+        links: [
+          { label: "Two-site VMS test plan", href: "/what-is-a-vms#pilot" },
+          { label: "Compare VMS features", href: "/features" },
+        ],
+      },
+      {
         id: "hosting",
         q: "Where is the central application hosted?",
         a: [

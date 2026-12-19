@@ -80,7 +80,7 @@ export const platform: ContentPage = {
     title: "Tell us how your sites run.",
     body: "Share how many branches you have and how headquarters checks on them today.",
     primary: { label: "Talk to our team", href: "/contact" },
-    secondary: { label: "How it works", href: "/platform/how-it-works" },
+    secondary: { label: "VMS buyer’s guide", href: "/what-is-a-vms" },
   },
 };
 
