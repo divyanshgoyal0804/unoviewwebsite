@@ -14,8 +14,8 @@ export const contact: {
     description:
       "Contact UNOview in Noida, India to discuss CCTV monitoring across your sites, recorder compatibility and the network you need for remote viewing.",
   },
-  h1: "Tell us about your sites.",
-  lede: "Three fields are required: your name, your company and your email. Everything else helps us, and none of it is compulsory.",
+  h1: "Talk to our VMS team.",
+  lede: "Tell our team in Noida, India what you want to see across your sites. We only need your name, company and email to get started.",
   whatHappens: [
     {
       title: "Your enquiry reaches our team",

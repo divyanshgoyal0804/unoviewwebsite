@@ -8,7 +8,7 @@ export const site = {
     phone: "8006369163",
     phoneDisplay: "+91 80063 69163",
     whatsappUrl: "https://wa.me/918006369163",
-    address: "1st floor A-83, A block, Sector 63, Noida, 201301",
+    address: "1st floor A-83, A block, Sector 63, Noida, 201301, India",
   },
   /** One line, used in structured data and as the default description */
   description:

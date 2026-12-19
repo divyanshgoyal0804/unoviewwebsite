@@ -57,7 +57,6 @@ export function softwareApplicationJsonLd(description: string): Json {
     publisher: { "@id": absoluteUrl("/#organization") },
     applicationSubCategory: "Video management software",
     applicationCategory: "BusinessApplication",
-    browserRequirements: "A modern web browser",
     featureList: ["Multi-site monitoring", "Live video", "Video analytics", "Alerts", "Recorder playback", "Camera health monitoring"],
     description,
     url: absoluteUrl("/"),
